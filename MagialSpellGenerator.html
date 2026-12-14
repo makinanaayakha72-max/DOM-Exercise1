@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<header>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magical Spell Generator</title>
+
+<style>
+  body{
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    text-align: center;
+    padding: 20px;
+  }
+  #spellArea {
+    min-height: 60px;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 2px dashed #666;
+    border-radius: 10px;
+    font-size: 1.5rem;
+
+
+  }
+  ul {
+    list-style-position: inside;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+  }
+</style>
+</header>
+<body>
+  <h1>Welcome to the Magical Spell Generator!</h1>
+
+  <div id="spellArea"></div>
+
+  <button id="generateButton">Generate Spell</button>
+  <button id="resetButton">Reset</button>
+
+  <ul id="ingredientsList">
+    <li>Dragon Scale</li>
+    <li>Phoenix Feather</li>
+    <li>Unicorn Horn</li>
+  </ul>
+
+  <script>
+    const spellArea = document.getElementById("spellArea");
+    const generateButton = document.getElementById("generateButton");
+    const resetButton = document.getElementById("resetButton");
+    const ingredients = document.querySelectorAll("#ingredientsList li");
+
+    let timer = null;
+
+    function getRandomIngredient(){
+      const index = Math.floor(Math.random()* ingredients.length);
+      return ingredients[index].textContent;
+    }
+
+    function getRandomColor(){
+      const hue = Math.floor(Math.random()* 360);
+      return "hsl(" + hue + ", 80%, 80%)";
+    }
+
+    function generateSpell(){
+      let count = 3; generateButton.disabled = true;
+      spellArea.textContent = count;
+
+
+      timer = setInterval(function (){
+        count--;
+
+        if (count > 0) {
+          spellArea.textContent = count;
+        } else {
+          clearInterval(timer);
+          spellArea.textContent = getRandomIngredient();
+          spellArea.style.backgroundColor = getRandomColor();
+          generateButton.disabled = false;
+        }
+      }, 1000 );
+    }
+
+    function resetSpell(){
+      clearInterval(timer);
+      spellArea.textContent = "";
+      spellArea.style.backgroundColor = "";
+      generateButton.disabled = false;
+    }
+
+    generateButton.addEventListener("click", generateSpell);
+    resetButton.addEventListener("click",resetSpell);
+
+  </script>
+
+  
+</body>
+</html>
